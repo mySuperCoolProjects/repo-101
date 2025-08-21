@@ -1,0 +1,331 @@
+$wht: #fef7be;
+$blk: #000;
+$none: rgba(#fff, 0);
+$grass: #1e3f3a;
+
+html {
+  font-size: 1vw;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: $blk;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+span {
+  width: calc(100% / 3);
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+div x {
+  & > y > spin > blob > u:nth-of-type(2) {
+    animation: fur3 0.5s ease-in-out;
+
+    @keyframes fur3 {
+      20% {
+        transform: translate3d(0, -0.3rem, 0.6rem);
+      }
+
+      50% {
+        transform: translate3d(0, 0.3rem, 0.6rem);
+      }
+
+      65% {
+        transform: translate3d(0, -0.2rem, 0.6rem);
+      }
+
+      80% {
+        transform: translate3d(0, 0.2rem, 0.6rem);
+      }
+    }
+  }
+
+  & > y > spin > blob > u:nth-of-type(3) {
+    animation: fur4 0.5s ease-in-out;
+
+    @keyframes fur4 {
+      20% {
+        transform: translate3d(0, -0.6rem, 1.2rem);
+      }
+
+      50% {
+        transform: translate3d(0, 0.6rem, 1.2rem);
+      }
+
+      65% {
+        transform: translate3d(0, -0.3rem, 1.2rem);
+      }
+
+      80% {
+        transform: translate3d(0, 0.3rem, 1.2rem);
+      }
+    }
+  }
+}
+
+span:nth-of-type(1) {
+  left: 0;
+
+  &:hover ~ div x {
+    transform: rotateY(-20deg);
+
+    & > y > spin > blob > u:nth-of-type(2) {
+      animation: fur1 0.5s ease-in-out;
+
+      @keyframes fur1 {
+        20% {
+          transform: translate3d(0, -0.3rem, 0.6rem);
+        }
+
+        50% {
+          transform: translate3d(0, 0.3rem, 0.6rem);
+        }
+
+        65% {
+          transform: translate3d(0, -0.2rem, 0.6rem);
+        }
+
+        80% {
+          transform: translate3d(0, 0.2rem, 0.6rem);
+        }
+      }
+    }
+
+    & > y > spin > blob > u:nth-of-type(3) {
+      animation: fur2 0.5s ease-in-out;
+
+      @keyframes fur2 {
+        20% {
+          transform: translate3d(0, -0.6rem, 1.2rem);
+        }
+
+        50% {
+          transform: translate3d(0, 0.6rem, 1.2rem);
+        }
+
+        65% {
+          transform: translate3d(0, -0.3rem, 1.2rem);
+        }
+
+        80% {
+          transform: translate3d(0, 0.3rem, 1.2rem);
+        }
+      }
+    }
+  }
+}
+
+span:nth-of-type(2) {
+  right: 0;
+
+  &:hover ~ div x {
+    transform: rotateY(20deg);
+
+    & > y > spin > blob > u:nth-of-type(2) {
+      animation: fur1 0.5s ease-in-out;
+    }
+
+    & > y > spin > blob > u:nth-of-type(3) {
+      animation: fur2 0.5s ease-in-out;
+    }
+  }
+}
+
+x,
+u {
+  transition: all 0.5s cubic-bezier(0.5, 2, 0.5, 0.8);
+}
+
+div {
+  transform-style: preserve-3d;
+  perspective: 100rem;
+  width: 20rem;
+  aspect-ratio: 1/1;
+  transform: translate3d(-2rem, -5rem, 0) scale(0.8);
+
+  *,
+  *:after,
+  *:before,
+  &:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+    transform-style: preserve-3d;
+  }
+
+  &:after {
+    width: 30rem;
+    aspect-ratio: 1/1;
+    transform: translate3d(-5rem, 0, 30rem);
+    background: radial-gradient(circle at 40% 30%, $none, $blk);
+  }
+}
+
+spin {
+  width: 20rem;
+  aspect-ratio: 1/1;
+  transform: rotate3d(1, 1, 0, -55deg);
+  animation: spin 1s alternate;
+
+  @keyframes spin {
+    33% {
+      transform: rotate3d(1, 1, 0, -55deg) rotateY(-20deg);
+    }
+
+    66% {
+      transform: rotate3d(1, 1, 0, -55deg) rotateY(20deg);
+    }
+  }
+}
+
+$bladecolour: darken($grass, 5), lighten($grass, 5), darken($grass, 2.5),
+  lighten($grass, 2.5), $grass;
+
+@function blades($a) {
+  $value: '0 0 0 #{nth($bladecolour, random(length($bladecolour)))}';
+
+  @for $i from 2 through $a {
+    $value: '#{$value} ,' +
+      //
+      '#{random(20) - 1}.#{random(10)}rem' +
+      //
+      ' #{random(20) - 1}.#{random(10)}rem' +
+      //
+      ' 0' +
+      //
+      ' #{nth($bladecolour, random(length($bladecolour)))}';
+  }
+
+  @return unquote($value);
+}
+
+$blades: blades(500);
+
+blob {
+  margin: auto;
+  transform: rotateX(90deg) translate3d(0, 0, 0);
+  width: 20rem;
+  aspect-ratio: 1/1;
+  background: darken($grass, 5);
+
+  &:nth-of-type(2) {
+    transform: rotateX(90deg) rotateY(90deg) translate3d(9rem, 0, 9rem);
+  }
+
+  &:nth-of-type(3) {
+    transform: translate3d(0rem, 9rem, 9rem);
+  }
+
+  u,
+  u:before,
+  u:after {
+    width: 1rem;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+  }
+
+  u,
+  u:before,
+  u:after {
+    box-shadow: $blades;
+  }
+
+  u:before {
+    transform: translate3d(0, 0, 0.2rem);
+    width: 0.95rem;
+    filter: brightness(1.1);
+  }
+
+  u:after {
+    transform: translate3d(0, 0, 0.4rem);
+    width: 0.9rem;
+    filter: brightness(1.2);
+  }
+
+  u:nth-of-type(2) {
+    transform: translate3d(0, 0, 0.6rem);
+    width: 0.85rem;
+
+    &:before {
+      width: 0.8rem;
+      filter: brightness(1.4);
+    }
+
+    &:after {
+      width: 0.75rem;
+      filter: brightness(1.5);
+    }
+  }
+
+  u:nth-of-type(3) {
+    transform: translate3d(0, 0, 1.2rem);
+    width: 0.7rem;
+
+    &:before {
+      width: 0.65rem;
+      filter: brightness(1.7);
+    }
+
+    &:after {
+      width: 0.6rem;
+      filter: brightness(1.8);
+    }
+  }
+}
+
+.sig {
+  &,
+  * {
+    height: 9.25em;
+    overflow: hidden;
+    border-radius: 0.5em;
+  }
+
+  position: absolute;
+  left: auto;
+  right: 1rem;
+  top: 1rem;
+  font-size: 0.5rem;
+  color: $wht;
+  width: 10em;
+  transform: skewX(10deg) scaleY(0.45) rotate(2deg);
+  mix-blend-mode: difference;
+
+  &:before,
+  *:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5em;
+    height: 5em;
+    background: currentColor;
+    transform: translate3d(-2.5em, 0, 0) rotate(-45deg);
+    box-shadow: -3em 3em 0 0 currentColor;
+    border-radius: 0.5em 2em 0.5em 2em;
+  }
+
+  * {
+    width: 5em;
+    transform: translate3d(3.75em, 0, 0) scaleY(0.95);
+    display: block !important;
+
+    &:before {
+      transform: translate3d(-3em, -2em, 0) rotate(-45deg);
+      box-shadow: -3em 3em 0 0 currentColor, -6em 6em 0 0 currentColor;
+      border-radius: 0.5em;
+    }
+  }
+}
